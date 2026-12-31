@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+config.json
+history.json
+app.log
+selftest_result_*.png
+selftest_select.png
+_t*.png

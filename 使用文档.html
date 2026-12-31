@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>截屏翻译 · 使用文档</title>
+<style>
+  body{background:#1b1b1f;color:#e8e8ec;font:15px/1.7 "Microsoft YaHei UI","Segoe UI",sans-serif;margin:0;padding:36px 6vw 60px}
+  h1{font-size:26px;margin:0 0 6px} h2{font-size:18px;margin:30px 0 8px;color:#8fb4ff}
+  .sub{color:#9aa0a6;margin-bottom:26px}
+  code,kbd{background:#2a2a30;border-radius:4px;padding:1px 6px;font-family:Consolas,monospace;font-size:13px}
+  li{margin:6px 0} table{border-collapse:collapse;margin:10px 0}
+  td,th{border:1px solid #3a3a42;padding:7px 12px;text-align:left;font-size:14px}
+  th{background:#26262c} .warn{color:#fbbf24} .ok{color:#4ade80}
+  .box{background:#232329;border:1px solid #34343c;border-radius:10px;padding:14px 18px;margin:12px 0}
+</style>
+</head>
+<body>
+<h1>截屏翻译</h1>
+<div class="sub">托盘菜单 · 框选截图 · 本地 OCR（RapidOCR） · DeepSeek 翻译 · 原位覆盖译文（Esc 关闭）</div>
+
+<h2>一、怎么用</h2>
+<div class="box">
+<b>右下角托盘图标</b>（可能收在“显示隐藏的图标 ^”里，可以拖出来固定到任务栏）：<br>
+<b>右键 → 截屏翻译</b>（左键单击托盘图标也会弹出同一个菜单）<br>
+→ 屏幕变暗，拖选要翻译的区域 → 自动 OCR + 翻译 → 译文直接盖在原文的位置<br>
+→ 按 <kbd>Esc</kbd> 关闭覆盖层，窗口焦点保持在你原来的程序上（覆盖层不抢焦点、鼠标可穿透）
+</div>
+
+<h2>二、托盘菜单</h2>
+<table>
+<tr><th>菜单项</th><th>说明</th></tr>
+<tr><td>截屏翻译</td><td>框选 → 识别 → 翻译 → 原位覆盖（默认快捷键 <code>Ctrl+Alt+1</code>，可在配置里清空）</td></tr>
+<tr><td>截屏翻译并复制译文</td><td>同上，额外把译文写入剪贴板</td></tr>
+<tr><td>仅OCR识别并复制</td><td>只识别文字并复制，不调用 API、不花钱</td></tr>
+<tr><td>禁用快捷键</td><td>勾选后不注册任何快捷键（等效于“只用托盘/鼠标”）</td></tr>
+<tr><td>在全屏游戏模式下禁用快捷键</td><td>前台是全屏程序/游戏时忽略快捷键</td></tr>
+<tr><td>清除记录</td><td>删除 <code>history.json</code>（最近 200 次翻译记录）</td></tr>
+<tr><td>配置</td><td>填 DeepSeek API Key、模型、语言、显示方式、字体字号、快捷键、开机自启</td></tr>
+<tr><td>使用文档</td><td>打开本页</td></tr>
+<tr><td>退出</td><td>关闭程序并注销热键</td></tr>
+</table>
+
+<h2>三、配置 DeepSeek</h2>
+<ol>
+<li>到 <code>https://platform.deepseek.com</code> 申请 API Key（<code>sk-</code> 开头）。</li>
+<li>托盘右键 → <b>配置</b> → 粘贴 Key → 点“测试翻译连接”确认成功 → 保存。</li>
+<li>配置保存在 <code>D:\app\ScreenTrans\config.json</code>，Key 只在本机，不上传别处。</li>
+<li>默认 Base URL <code>https://api.deepseek.com</code>，模型 <code>deepseek-chat</code>；任何 OpenAI 兼容接口（含带视觉的模型服务）都可以改这里接上。</li>
+</ol>
+<p class="warn">没填 Key 时：截屏翻译会提示“未配置 DeepSeek API Key”，但“仅OCR识别并复制”仍可正常用（本地离线 OCR，不联网）。</p>
+
+<h2>四、译文显示方式（配置里选）</h2>
+<ul>
+<li><b>覆盖原文</b>（默认）：按 OCR 行框用原背景色盖住原文，译文画在同一位置，字号自动缩放。</li>
+<li><b>半透明底板</b>：底板半透明，原文隐约可见。</li>
+<li><b>气泡</b>：不遮原文，在每行旁边挂深色气泡显示译文。</li>
+</ul>
+<p>覆盖层：不激活窗口、不抢焦点、鼠标穿透；按 <kbd>Esc</kbd> 关闭。一次只保留一层，重新翻译会自动关掉旧的。</p>
+
+<h2>五、原位显示的局限（正常现象）</h2>
+<ul>
+<li>只能按 OCR 识别到的行框近似对齐：竖排、艺术字、复杂表格、多栏排版可能对不齐；识别不到文字会提示“未识别到文字”。</li>
+<li>译文比原文长时自动缩小字号/换行，极端长句可能超出原框。</li>
+<li>OCR 认错的字符会照错字翻译，重选更清晰的区域即可。</li>
+</ul>
+
+<h2>六、快捷键</h2>
+<ul>
+<li>默认 <code>Ctrl+Alt+1</code> = 截屏翻译；配置里可改成任意组合（如 <code>F9</code>、<code>Ctrl+Shift+Q</code>）或留空不设置。</li>
+<li>要彻底关掉：托盘菜单勾选“禁用快捷键”。</li>
+<li>热键用 Win32 <code>RegisterHotKey</code> 注册，不是键盘钩子；程序退出即注销。</li>
+<li>Esc 只在有覆盖层/提示窗显示时才临时注册，关闭后立即注销。</li>
+</ul>
+
+<h2>七、文件位置</h2>
+<table>
+<tr><th>文件</th><th>用途</th></tr>
+<tr><td><code>D:\app\ScreenTrans\app.py</code></td><td>主程序（托盘子 + 流程）</td></tr>
+<tr><td><code>config.py / config.json</code></td><td>默认配置 / 你的配置（含 API Key）</td></tr>
+<tr><td><code>ocr_engine.py</code></td><td>本地 OCR（RapidOCR + onnxruntime）与段落合并</td></tr>
+<tr><td><code>translator.py</code></td><td>DeepSeek（OpenAI 兼容）翻译</td></tr>
+<tr><td><code>ui_select.py / ui_result.py / ui_settings.py</code></td><td>框选层 / 原位覆盖层与提示 / 配置窗口</td></tr>
+<tr><td><code>hotkeys.py</code></td><td>全局热键线程</td></tr>
+<tr><td><code>icon_gen.py / app.ico</code></td><td>图标生成 / 应用图标</td></tr>
+<tr><td><code>history.json</code></td><td>翻译记录（最多 200 条，可“清除记录”）</td></tr>
+<tr><td><code>app.log</code></td><td>运行日志（排查问题看这里）</td></tr>
+<tr><td><code>selftest.py</code></td><td>自测脚本（假网页 → OCR → 假翻译 → 覆盖层渲染）</td></tr>
+</table>
+
+<h2>八、开机自启 / 启动方式</h2>
+<ul>
+<li>默认开机自启（<code>HKCU\...\Run\ScreenTrans</code>），可在配置里取消勾选。</li>
+<li>手动启动：桌面“截屏翻译”快捷方式（或开始菜单同名快捷方式）；已在运行时再次双击只会在右下角提示“已在运行”。</li>
+<li>运行时没有主窗口，只有右下角托盘图标。</li>
+</ul>
+
+<h2>九、排查</h2>
+<ul>
+<li>托盘图标不见：点任务栏右下角 <code>^</code> 展开，把“译”字图标拖到可见区域。</li>
+<li>热键没反应：托盘右键 → 禁用快捷键 是否勾着；或在配置里换一个组合（可能被别的软件占用，见 app.log 里“注册热键 … -> False”）。</li>
+<li>翻译报错：配置里点“测试翻译连接”看具体错误（Key 无效 / 余额不足 / 网络超时）。</li>
+<li>OCR 没文字：区域里确实没文字，或文字太小/太糊，框大一点重试。</li>
+<li>日志：<code>D:\app\ScreenTrans\app.log</code>。</li>
+</ul>
+</body>
+</html>
